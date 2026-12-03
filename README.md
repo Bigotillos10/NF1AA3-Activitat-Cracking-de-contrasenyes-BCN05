@@ -11,23 +11,33 @@ L'objectiu és comprovar la resistència de les contrasenyes i conèixer diferen
 
 ## 2. Accés a Ubuntu Server
 
-Iniciem la màquina Ubuntu Server i accedim al menú GRUB per comprovar les opcions d'arrencada.
+Iniciem Ubuntu Server i comprovem el sistema:
+
+```bash
+rw init=/bin/bash
+```
 
 **[CAPTURA 1 – Menú GRUB]**
 
-**[CAPTURA 2 – Configuració d'arrencada]**
+**[CAPTURA 2 – Opcions d'arrencada]**
 
 **[CAPTURA 3 – Ubuntu Server iniciat]**
 
 ## 3. Preparació de Kali Linux
 
-Instal·lem les eines necessàries per a la pràctica:
+Instal·lem John the Ripper i Johnny:
 
 ```bash
 sudo apt install john johnny
 ```
 
-Comprovem la IP de Kali:
+Comprovem la instal·lació:
+
+```bash
+john --version
+```
+
+Consultem la IP de Kali:
 
 ```bash
 ip a
@@ -39,48 +49,83 @@ ip a
 
 ## 4. Preparació dels fitxers
 
-En aquesta part treballem amb els dos fitxers principals de comptes de Linux:
+Identifiquem els fitxers principals dels comptes de Linux:
 
-- `/etc/passwd`
-- `/etc/shadow`
+```bash
+ls -l /etc/passwd /etc/shadow
+```
 
-**[CAPTURA 6 – Preparació dels fitxers]**
+Consultem informació general dels usuaris:
+
+```bash
+cat /etc/passwd
+```
+
+**[CAPTURA 6 – Fitxers i permisos]**
 
 ## 5. Utilització de Johnny
 
-Iniciem la interfície gràfica de Johnny:
+Obrim Johnny des de la terminal:
 
 ```bash
 johnny
+```
+
+També podem consultar l'ajuda de John:
+
+```bash
+john --help
 ```
 
 **[CAPTURA 7 – Inici de Johnny]**
 
 **[CAPTURA 8 – Interfície principal]**
 
-A continuació, preparem l'anàlisi i seleccionem el fitxer de prova.
+Seleccionem un fitxer de prova preparat per a l'auditoria.
 
 **[CAPTURA 9 – Selecció del fitxer]**
 
-**[CAPTURA 10 – Comptes detectats]**
+**[CAPTURA 10 – Fitxer de prova carregat]**
 
 ## 6. Comprovació de contrasenyes
 
-Realitzem les comprovacions amb els diferents mètodes disponibles.
-
 ### 6.1. Diccionari RockYou
 
-Utilitzem el diccionari RockYou com a exemple de llista de contrasenyes habituals.
+Comprovem els diccionaris disponibles:
 
-**[CAPTURA 11 – Preparació del diccionari]**
+```bash
+ls /usr/share/wordlists/
+```
+
+Consultem el tipus de fitxer:
+
+```bash
+file /usr/share/wordlists/rockyou.txt*
+```
+
+**[CAPTURA 11 – Comprovació del diccionari]**
+
+A Johnny revisem la configuració de l'anàlisi amb les dades de prova.
 
 **[CAPTURA 12 – Configuració de Johnny]**
+
+Observem els resultats:
 
 **[CAPTURA 13 – Resultats de l'anàlisi]**
 
 ### 6.2. Comprovació addicional
 
-Finalment, revisem els comptes que encara no tenen un resultat identificat.
+Tornem a consultar la versió de John:
+
+```bash
+john --version
+```
+
+Obrim Johnny per revisar els resultats:
+
+```bash
+johnny
+```
 
 **[CAPTURA 14 – Comptes pendents]**
 
@@ -104,8 +149,6 @@ Anotem els resultats obtinguts durant la pràctica.
 | [Usuari 6] | [Recuperada / No recuperada] | [Mètode] |
 
 ## 8. Mesures de seguretat
-
-Per millorar la seguretat del sistema, podem aplicar aquestes mesures:
 
 - Utilitzar contrasenyes llargues i segures.
 - Evitar contrasenyes habituals.
